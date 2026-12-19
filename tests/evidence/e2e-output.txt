@@ -1,0 +1,79 @@
+
+> x-gif-saver@1.0.1 pretest:e2e
+> node scripts/build.mjs
+
+已构建扩展产物 -> extension/
+  background.js            5224 bytes
+  content.js              79195 bytes
+  converter.css           13449 bytes
+  converter.html           5825 bytes
+  converter.js           462814 bytes
+  icons/icon128.png       13113 bytes
+  icons/icon16.png          795 bytes
+  icons/icon32.png         2219 bytes
+  icons/icon48.png         3728 bytes
+  manifest.json             998 bytes
+  popup.css                4123 bytes
+  popup.html               2935 bytes
+  popup.js                  244 bytes
+
+> x-gif-saver@1.0.1 test:e2e
+> node tests/e2e/run-e2e.mjs
+
+Chromium: chrome.exe
+Pillow: python (12.3.0)
+扩展目录: extension/
+
+▶ 扩展加载与工具栏 popup 内容/版本
+  ✔ 通过（1983 ms）
+
+▶ X 主页：初始注入「存 GIF」按钮，引用推文动态加载后再注入第二个
+  初始按钮: topGap=8px rightGap=8px 65×28px；动态后 hosts=2
+  ✔ 通过（2870 ms）
+
+▶ 真实链路：点击「存 GIF」→ 打开转换页 → 自动下载真实 .gif 并校验
+  Pillow: 45 帧 / 45 张不同画面 / 3000ms / loop=0
+  GIF: x-gif-20261219-183727.gif / 480×270 / 45 帧 / 636966 bytes / loop=0 / delays 7,6,7,7,6…
+  ✔ 通过（12629 ms）
+
+▶ 重复点击「存 GIF」：聚焦已有转换窗口，不再开第二个窗口
+  ✔ 通过（1006 ms）
+
+▶ SPA 路由切换：pushState 并替换时间线 DOM 后，旧按钮清理、新视频注入新按钮
+  ✔ 通过（171 ms）
+
+▶ 同一推文多段媒体 + <source> 子元素：每个按钮对应自己那段视频
+  ✔ 通过（1330 ms）
+
+▶ twitter.com 域名：content script 同样注入按钮
+  ✔ 通过（460 ms）
+
+▶ blob: 视频（无资源时间线）：内容脚本实时截帧转 GIF 并自动下载
+  截帧 GIF：x-gif-20261219-183744.gif / 480×270 / 45 帧 / 647005 bytes / Pillow 42 张不同画面 / 3000ms
+  ✔ 通过（4556 ms）
+
+▶ 无法加载画面的 blob 视频：辅助播放失败后出现中文错误 toast，不开窗口、不卡住按钮
+  ✔ 通过（1005 ms）
+
+▶ 非法 URL / host 被拒绝并显示中文错误（evil.example、http、仿冒域名、缺参数）
+  ✔ 通过（678 ms）
+
+▶ 转码失败（损坏 MP4）：显示可读中文错误，「下载原 MP4」兜底仍可用
+  ✔ 通过（1024 ms）
+
+▶ 超长视频 16 秒：只截取前 15 秒（225 帧 / 15.00 秒）并显示截取提示
+  ✔ 通过（7600 ms）
+
+▶ 全局检查：无外部网络请求、无夹具页面脚本错误、请求均落在允许域
+  共拦截 11 个 video.twimg.com 请求；外部请求 0 个；夹具脚本错误 0 个
+  ✔ 通过（310 ms）
+
+================ E2E 汇总 ================
+结果：全部通过
+步骤：13 / 13 通过（步骤累计 35622 ms）
+Chromium：chrome.exe
+扩展 ID：ofaanijdghmeimcfnplmddnfoeknalci
+下载：gif-auto → x-gif-20261219-183727.gif (636966 bytes)；gif-again → x-gif-20261219-183737.gif (636966 bytes)；mp4-original → x-video-20261219-183737.mp4 (340447 bytes)；gif-capture-blob → x-gif-20261219-183744.gif (647005 bytes)；mp4-fallback-after-transcode-error → x-video-20261219-183748.mp4 (79 bytes)；gif-15s-cap → x-gif-20261219-183755.gif (4130091 bytes)
+Pillow：45 帧，45 张不同画面，3000 ms，loop=0
+证据目录：tests/evidence
+报告：tests/evidence/e2e-report.json

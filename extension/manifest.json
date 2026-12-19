@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "X 动图保存器",
+  "version": "1.0.1",
+  "description": "在 X 推文里一键把动图/视频保存为真正的动画 GIF：直链 MP4 本地转码，blob/HLS 视频在页面内实时截帧转 GIF；也可下载原 MP4；全程浏览器本地处理，不上传数据。",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "X 动图保存器",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "host_permissions": [
+    "https://video.twimg.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://x.com/*",
+        "https://twitter.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

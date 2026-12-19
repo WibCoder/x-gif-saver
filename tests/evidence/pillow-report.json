@@ -1,0 +1,18 @@
+{
+  "file": "sample-output.gif",
+  "format": "GIF",
+  "width": 480,
+  "height": 270,
+  "n_frames": 45,
+  "is_animated": true,
+  "loop": 0,
+  "distinct_frames": 45,
+  "total_duration_ms": 3000,
+  "first_frame_duration_ms": 70,
+  "frame_durations_ms_unique": [
+    60,
+    70
+  ],
+  "ok": true,
+  "errors": []
+}

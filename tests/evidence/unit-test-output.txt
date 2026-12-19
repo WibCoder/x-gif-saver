@@ -1,0 +1,73 @@
+
+> x-gif-saver@1.0.1 pretest
+> node scripts/build.mjs
+
+已构建扩展产物 -> extension/
+  background.js            5224 bytes
+  content.js              79195 bytes
+  converter.css           13449 bytes
+  converter.html           5825 bytes
+  converter.js           462814 bytes
+  icons/icon128.png       13113 bytes
+  icons/icon16.png          795 bytes
+  icons/icon32.png         2219 bytes
+  icons/icon48.png         3728 bytes
+  manifest.json             998 bytes
+  popup.css                4123 bytes
+  popup.html               2935 bytes
+  popup.js                  244 bytes
+
+> x-gif-saver@1.0.1 test
+> node --test tests/unit/*.test.mjs
+
+✔ buildConverterPageUrl encodes the target URL for the extension converter page (19.5343ms)
+✔ sameConverterTarget matches normalized targets regardless of encoding or extra params (4.8234ms)
+✔ pickExistingContext picks only the extension converter context for the same MP4 (1.7834ms)
+✔ finalizeCapturedFrames encodes queued RGBA frames into a GIF89a with global palette and loop (13.0417ms)
+✔ finalizeCapturedFrames fills missing leading, middle and trailing slots and keeps 15fps delays (3.2309ms)
+✔ finalizeCapturedFrames converts remaining queued frames when a palette already exists (3.3568ms)
+✔ finalizeCapturedFrames rejects invalid dimensions, frame counts and empty/mismatched frames (3.0948ms)
+✔ extractDirectMp4Url reads currentSrc, src and <source> children (2.804ms)
+✔ rawPrimarySrc prefers currentSrc then src then first source (0.5497ms)
+✔ resourceMp4Candidates keeps only valid twimg MP4 entries and dedupes by latest startTime (2.622ms)
+✔ pickResourceMp4 handles single, multiple and missing candidates (5.3244ms)
+✔ resolveVideoSource uses direct URLs first and falls back to resource entries for blob: (0.7714ms)
+✔ resolveVideoSource reports specific errors for HLS, unsupported host and empty source (0.7182ms)
+✔ chooseSaveRoute sends only direct twimg MP4 to converter; blob/HLS/unknown use in-page capture (0.831ms)
+✔ every resolver error code has a non-empty Chinese user-facing toast message (1.0949ms)
+✔ formatBytes prints readable B / KB / MB values (2.2567ms)
+✔ gifFilename and videoFilename use local x-gif-/x-video- timestamps (2.9994ms)
+✔ friendlyErrorMessage keeps Chinese messages and provides a fallback (0.7026ms)
+✔ encodeIndexedGif writes a GIF89a with global palette, NETSCAPE loop and 15fps delays (7.5347ms)
+✔ encodeIndexedGif uses cumulative 15fps delays across many frames (2.1886ms)
+✔ encodeIndexedGif supports custom delays, finite repeat count and a one-color palette (0.8814ms)
+✔ encodeIndexedGif validates dimensions, frames, palette and delays (1.7543ms)
+✔ paletteFromRgbaFrames builds a bounded palette from synthetic RGBA frames (7.8913ms)
+✔ manifest is a minimal MV3 extension with the required Chinese identity (2.9719ms)
+✔ permissions and host access are strictly minimal (2.0079ms)
+✔ content script only matches x.com and twitter.com and loads the built bundle (2.1953ms)
+✔ background service worker and action popup files exist (0.9882ms)
+✔ icons are real PNG files with the declared 16/32/48/128 dimensions (10.2561ms)
+✔ built extension directory contains exactly the loadable artifact files (3.2979ms)
+✔ bundles are local, keep the real pipeline and contain no CDN references (14.4392ms)
+✔ CSP is not weakened and pages use only local scripts, styles and assets (5.6789ms)
+✔ UI copy covers usage, default parameters, version and all required controls (2.6151ms)
+✔ demuxMp4Video extracts 90 H.264 samples, avcC description and 3.000s duration from original-3s.mp4 (28.9609ms)
+✔ demuxMp4Video handles the 16s fixture and chunk trimming stops near the 15s cap (4.1399ms)
+✔ demuxMp4Video rejects corrupt, empty and non-MP4 inputs with readable Chinese errors (1.2426ms)
+✔ computeOutputSize targets 480px width, keeps aspect ratio and uses even dimensions (4.617ms)
+✔ planGifTimeline produces 15fps frames, caps at 15s and flags truncation (2.8655ms)
+✔ buildDelayTable alternates 7/6 centiseconds and sums exactly to the duration (1.1543ms)
+✔ buildDelayTable validates its inputs (0.5848ms)
+✔ slotForTimestamp maps presentation timestamps to nearest 15fps slots with first-frame shift (0.4053ms)
+✔ parseTwimgMp4Url accepts https://video.twimg.com MP4 URLs and normalizes them (2.7395ms)
+✔ parseTwimgMp4Url rejects other hosts, protocols, ports, userinfo and non-MP4 paths (1.1811ms)
+✔ isTwimgMp4Url only accepts already-normalized URLs (0.4791ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 647.3605

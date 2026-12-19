@@ -1,0 +1,848 @@
+{
+  "startedAt": "2026-12-19T10:37:18.434Z",
+  "finishedAt": "2026-12-19T10:37:56.922Z",
+  "ok": true,
+  "error": null,
+  "executablePath": "chrome.exe",
+  "extensionId": "ofaanijdghmeimcfnplmddnfoeknalci",
+  "steps": [
+    {
+      "name": "扩展加载与工具栏 popup 内容/版本",
+      "ok": true,
+      "ms": 1983,
+      "detail": {
+        "manifest": {
+          "id": "ofaanijdghmeimcfnplmddnfoeknalci",
+          "name": "X 动图保存器",
+          "version": "1.0.1",
+          "manifestVersion": 3,
+          "hasGetContexts": true,
+          "hasWindowsCreate": true
+        },
+        "popupTextLength": 478,
+        "screenshot": "tests/evidence/07-popup.png"
+      }
+    },
+    {
+      "name": "X 主页：初始注入「存 GIF」按钮，引用推文动态加载后再注入第二个",
+      "ok": true,
+      "ms": 2870,
+      "detail": {
+        "initial": {
+          "videos": 1,
+          "hosts": 1,
+          "insideMedia": true,
+          "topGap": 8,
+          "rightGap": 8,
+          "buttonWidth": 65,
+          "buttonHeight": 28,
+          "ariaLabel": "保存这条推文里的动图为 GIF",
+          "text": "↓存 GIF",
+          "disabled": false,
+          "overlapsNativeControls": false,
+          "overlapsNativeBadge": false,
+          "parentTag": "videoPlayer",
+          "mediaPosition": "relative"
+        },
+        "dynamic": {
+          "videos": 2,
+          "hosts": 2,
+          "buttons": 2,
+          "labels": [
+            "保存这条推文里的动图为 GIF",
+            "保存这条推文里的动图为 GIF"
+          ],
+          "placement": [
+            {
+              "parentTag": "videoPlayer",
+              "duplicateSiblings": 1,
+              "inQuote": false,
+              "inMain": true
+            },
+            {
+              "parentTag": "videoPlayer",
+              "duplicateSiblings": 1,
+              "inQuote": true,
+              "inMain": false
+            }
+          ]
+        },
+        "scrolledHosts": 2,
+        "videoReady": [
+          {
+            "id": "video-main",
+            "readyState": 4
+          },
+          {
+            "id": "quote-video",
+            "readyState": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "真实链路：点击「存 GIF」→ 打开转换页 → 自动下载真实 .gif 并校验",
+      "ok": true,
+      "ms": 12629,
+      "detail": {
+        "convUrl": {
+          "target": "https://video.twimg.com/tweet_video/original_3s.mp4",
+          "href": "chrome-extension://ofaanijdghmeimcfnplmddnfoeknalci/converter.html?url=https%3A%2F%2Fvideo.twimg.com%2Ftweet_video%2Foriginal_3s.mp4"
+        },
+        "immediateButton": {
+          "disabled": true,
+          "state": "opened",
+          "ariaBusy": "true",
+          "ariaLabel": "已打开转换窗口",
+          "text": "↓已打开"
+        },
+        "progressSnapshot": {
+          "state": "decoding",
+          "title": "正在解码转 GIF…",
+          "detail": "正在解析 MP4 视频轨道并忽略音轨…",
+          "percent": "28%",
+          "steps": {
+            "download": "done",
+            "transcode": "active",
+            "done": "pending"
+          }
+        },
+        "ui": {
+          "bodyState": "done",
+          "statusTitle": "完成！已自动下载 GIF。",
+          "statusDetail": "x-gif-20261219-183727.gif（622.0 KB）已触发下载；没看到文件可点「再存一份」。",
+          "errorHidden": true,
+          "warningHidden": true,
+          "steps": {
+            "download": "done",
+            "transcode": "done",
+            "done": "done"
+          },
+          "percent": "100%",
+          "previewHidden": false,
+          "previewSrc": "blob:chrome-extension://ofaanijdghmeimcfnplmddnfoeknalci/f3f386a5-f3ce-4bfc-9a8f-915e191e8046",
+          "previewNaturalWidth": 480,
+          "previewNaturalHeight": 270,
+          "previewComplete": true,
+          "placeholderHidden": true,
+          "previewTag": "真实 GIF · 无限循环",
+          "stats": {
+            "size": "480 × 270",
+            "frames": "45 帧",
+            "duration": "3.00 秒",
+            "fps": "15 fps",
+            "bytes": "622.0 KB",
+            "loop": "无限循环"
+          },
+          "btnAgainDisabled": false,
+          "btnMp4Disabled": false,
+          "actionNote": "已自动下载：x-gif-20261219-183727.gif",
+          "sourceUrl": "https://video.twimg.com/tweet_video/original_3s.mp4",
+          "title": "GIF 已保存 · x-gif-20261219-183727.gif"
+        },
+        "autoDownload": {
+          "name": "x-gif-20261219-183727.gif",
+          "bytes": 636966
+        },
+        "gif": {
+          "signature": "GIF89a",
+          "width": 480,
+          "height": 270,
+          "frameCount": 45,
+          "gctColorCount": 256,
+          "loop": 0,
+          "netscape": true,
+          "totalDurationSec": 3,
+          "firstDelaysCs": [
+            7,
+            6,
+            7,
+            7,
+            6,
+            7,
+            7,
+            6
+          ],
+          "localColorTables": 0
+        },
+        "againDownload": {
+          "name": "x-gif-20261219-183737.gif",
+          "bytes": 636966
+        },
+        "originalMp4Download": {
+          "name": "x-video-20261219-183737.mp4",
+          "bytes": 340447
+        },
+        "screenshots": [
+          "tests/evidence/02-converter-progress.png",
+          "tests/evidence/03-converter-done.png"
+        ]
+      }
+    },
+    {
+      "name": "重复点击「存 GIF」：聚焦已有转换窗口，不再开第二个窗口",
+      "ok": true,
+      "ms": 1006,
+      "detail": {
+        "pagesBefore": 3,
+        "pagesAfter": 3,
+        "focusedToast": "转换窗口已打开，已切换到之前的窗口。"
+      }
+    },
+    {
+      "name": "SPA 路由切换：pushState 并替换时间线 DOM 后，旧按钮清理、新视频注入新按钮",
+      "ok": true,
+      "ms": 171,
+      "detail": {
+        "before": {
+          "pathname": "/home",
+          "hosts": 2,
+          "buttons": 2
+        },
+        "afterSwitch": {
+          "pathname": "/spa-route-switch",
+          "hosts": 1,
+          "buttons": 1,
+          "parentTag": "videoPlayer",
+          "videoId": "spa-video",
+          "oldTweetGone": true,
+          "ariaLabel": "保存这条推文里的动图为 GIF",
+          "text": "↓存 GIF"
+        },
+        "emptyRouteHosts": 0
+      }
+    },
+    {
+      "name": "同一推文多段媒体 + <source> 子元素：每个按钮对应自己那段视频",
+      "ok": true,
+      "ms": 1330,
+      "detail": {
+        "placement": [
+          {
+            "parentTag": "videoPlayer",
+            "videoId": "video-a"
+          },
+          {
+            "parentTag": "videoPlayer",
+            "videoId": "video-b"
+          },
+          {
+            "parentTag": "videoPlayer",
+            "videoId": "video-c"
+          }
+        ],
+        "openedTargets": [
+          "https://video.twimg.com/tweet_video/multi_a.mp4",
+          "https://video.twimg.com/tweet_video/multi_b.mp4",
+          "https://video.twimg.com/ext_tw_video/source_tag/456/pu/vid/480x270/multi_c.mp4?tag=9"
+        ],
+        "screenshot": "tests/evidence/01b-x-multi-buttons.png"
+      }
+    },
+    {
+      "name": "twitter.com 域名：content script 同样注入按钮",
+      "ok": true,
+      "ms": 460,
+      "detail": {
+        "domain": "twitter.com",
+        "buttonsSeen": 1
+      }
+    },
+    {
+      "name": "blob: 视频（无资源时间线）：内容脚本实时截帧转 GIF 并自动下载",
+      "ok": true,
+      "ms": 4556,
+      "detail": {
+        "beforeClick": {
+          "blobState": "ready",
+          "src": "blob:https://x.com/5883821f-d8f4-4184-be34-24a727b7b2c3",
+          "preloadAttr": "none",
+          "readyState": 4,
+          "duration": 3,
+          "videoWidth": 640,
+          "videoHeight": 360,
+          "paused": true,
+          "muted": false,
+          "loop": false,
+          "currentTime": 0.4,
+          "hosts": 1,
+          "twimgResources": []
+        },
+        "immediateButton": {
+          "disabled": true,
+          "state": "capturing",
+          "ariaBusy": "true",
+          "ariaLabel": "正在录制视频画面并转为 GIF",
+          "text": "↓准备录制…"
+        },
+        "progress": {
+          "label": "录制中 0%",
+          "disabled": true,
+          "state": "capturing",
+          "toastShow": true,
+          "toastKind": "info",
+          "toastText": "正在录制视频画面转 GIF，请保持 X 标签页在前台（约 3 秒）…"
+        },
+        "done": {
+          "buttonState": "idle",
+          "disabled": false,
+          "ariaBusy": null,
+          "ariaLabel": "保存这条推文里的动图为 GIF",
+          "label": "存 GIF",
+          "toastKind": "info",
+          "toastText": "已保存 GIF：480×270，45 帧，631.8 KB，3.00 秒。已自动下载 x-gif-20261219-183744.gif（流媒体/blob 视频没有原 MP4 可下载）。",
+          "role": "status",
+          "ariaLive": "polite"
+        },
+        "restored": {
+          "paused": true,
+          "muted": false,
+          "loop": false,
+          "currentTime": 0.4,
+          "readyState": 4
+        },
+        "download": {
+          "name": "x-gif-20261219-183744.gif",
+          "bytes": 647005,
+          "savedTo": "tests/evidence/capture-output.gif"
+        },
+        "gif": {
+          "signature": "GIF89a",
+          "width": 480,
+          "height": 270,
+          "frameCount": 45,
+          "gctColorCount": 256,
+          "loop": 0,
+          "netscape": true,
+          "totalDurationSec": 3,
+          "firstDelaysCs": [
+            7,
+            6,
+            7,
+            7,
+            6,
+            7,
+            7,
+            6
+          ],
+          "localColorTables": 0
+        },
+        "pillow": {
+          "file": "capture-output.gif",
+          "format": "GIF",
+          "width": 480,
+          "height": 270,
+          "n_frames": 45,
+          "is_animated": true,
+          "loop": 0,
+          "distinct_frames": 42,
+          "total_duration_ms": 3000,
+          "first_frame_duration_ms": 70,
+          "frame_durations_ms_unique": [
+            60,
+            70
+          ],
+          "ok": true,
+          "errors": []
+        },
+        "noNewPages": true,
+        "noNewTwimgRequests": true,
+        "screenshots": [
+          "tests/evidence/09-x-capture-progress.png",
+          "tests/evidence/10-x-capture-done.png"
+        ]
+      }
+    },
+    {
+      "name": "无法加载画面的 blob 视频：辅助播放失败后出现中文错误 toast，不开窗口、不卡住按钮",
+      "ok": true,
+      "ms": 1005,
+      "detail": {
+        "toast": {
+          "text": "视频源无法播放或已失效，请刷新 X 页面后再点「存 GIF」。",
+          "kind": "error",
+          "role": "status",
+          "ariaLive": "polite"
+        },
+        "buttonAfter": {
+          "disabled": false,
+          "state": "idle",
+          "label": "↓存 GIF",
+          "ariaLabel": "保存这条推文里的动图为 GIF"
+        },
+        "screenshot": "tests/evidence/06-x-no-source-toast.png"
+      }
+    },
+    {
+      "name": "非法 URL / host 被拒绝并显示中文错误（evil.example、http、仿冒域名、缺参数）",
+      "ok": true,
+      "ms": 678,
+      "detail": {
+        "invalidHost": {
+          "state": "invalid",
+          "error": "链接无效：只支持 https://video.twimg.com/ 的 MP4 视频地址；为保证安全，其他链接一律拒绝，也没有发起任何网络请求。"
+        },
+        "httpScheme": "只支持 https://video.twimg.com/ 的 MP4 视频地址；为保证安全，其他链接一律拒绝，也没有发起任何网络请求。",
+        "lookalikeHost": "只支持 https://video.twimg.com/ 的 MP4 视频地址；为保证安全，其他链接一律拒绝，也没有发起任何网络请求。",
+        "nonMp4": "只支持 https://video.twimg.com/ 的 MP4 视频地址；为保证安全，其他链接一律拒绝，也没有发起任何网络请求。",
+        "missingParam": "链接无效：缺少视频地址参数。请从 X 推文上的「存 GIF」按钮重新打开本页。",
+        "networkRequestsAdded": 0,
+        "downloads": 0,
+        "screenshot": "tests/evidence/04-converter-invalid-url.png"
+      }
+    },
+    {
+      "name": "转码失败（损坏 MP4）：显示可读中文错误，「下载原 MP4」兜底仍可用",
+      "ok": true,
+      "ms": 1024,
+      "detail": {
+        "failed": {
+          "state": "error",
+          "statusTitle": "转换失败，仍可下载原 MP4。",
+          "errorTitle": "转换失败",
+          "errorDetail": "读取 MP4 失败：文件可能已损坏或不是有效的 MP4。 源视频已经保留好了，可以点下方「下载原 MP4」保存它。",
+          "errorHidden": false,
+          "mp4Disabled": false,
+          "againDisabled": true,
+          "steps": {
+            "download": "done",
+            "transcode": "error",
+            "done": "pending"
+          },
+          "previewHidden": true,
+          "previewTag": "转换失败",
+          "warningHidden": true,
+          "actionNote": "兜底：点击「下载原 MP4」可保存已取得的源视频，不受转码失败影响。"
+        },
+        "fallbackDownload": {
+          "name": "x-video-20261219-183748.mp4",
+          "bytes": 79
+        },
+        "screenshot": "tests/evidence/05-converter-failed-fallback.png"
+      }
+    },
+    {
+      "name": "超长视频 16 秒：只截取前 15 秒（225 帧 / 15.00 秒）并显示截取提示",
+      "ok": true,
+      "ms": 7600,
+      "detail": {
+        "warning": "已截取前 15 秒：源视频时长约 16.00 秒，超过 15 秒上限：GIF 只截取前 15 秒。完整内容请点「下载原 MP4」。",
+        "stats": {
+          "size": "480 × 270",
+          "frames": "225 帧",
+          "duration": "15.00 秒",
+          "fps": "15 fps",
+          "loop": "无限循环"
+        },
+        "gif": {
+          "name": "x-gif-20261219-183755.gif",
+          "width": 480,
+          "height": 270,
+          "frameCount": 225,
+          "totalDurationSec": 15,
+          "bytes": 4130091,
+          "loop": 0,
+          "netscape": true
+        },
+        "screenshot": "tests/evidence/08-converter-truncated-15s.png"
+      }
+    },
+    {
+      "name": "全局检查：无外部网络请求、无夹具页面脚本错误、请求均落在允许域",
+      "ok": true,
+      "ms": 310,
+      "detail": {
+        "totalRequestsIntercepted": 11,
+        "requestHosts": [
+          "twitter.com",
+          "video.twimg.com",
+          "x.com"
+        ],
+        "twimgRequests": {
+          "original_3s.mp4:media": 2,
+          "quote_3s.mp4:media": 1,
+          "original_3s.mp4:fetch": 1,
+          "multi_a.mp4:media": 2,
+          "multi_b.mp4:media": 1,
+          "multi_c.mp4:media": 1,
+          "blob_source.mp4:fetch": 1,
+          "corrupt.mp4:fetch": 1,
+          "long_16s.mp4:fetch": 1
+        },
+        "unexpectedRequests": 0,
+        "fixtureErrors": 0
+      }
+    }
+  ],
+  "checks": {
+    "extension": {
+      "id": "ofaanijdghmeimcfnplmddnfoeknalci",
+      "name": "X 动图保存器",
+      "version": "1.0.1",
+      "manifestVersion": 3,
+      "hasGetContexts": true,
+      "hasWindowsCreate": true
+    },
+    "content": {
+      "initial": {
+        "videos": 1,
+        "hosts": 1,
+        "insideMedia": true,
+        "topGap": 8,
+        "rightGap": 8,
+        "buttonWidth": 65,
+        "buttonHeight": 28,
+        "ariaLabel": "保存这条推文里的动图为 GIF",
+        "text": "↓存 GIF",
+        "disabled": false,
+        "overlapsNativeControls": false,
+        "overlapsNativeBadge": false,
+        "parentTag": "videoPlayer",
+        "mediaPosition": "relative"
+      },
+      "dynamic": {
+        "videos": 2,
+        "hosts": 2,
+        "buttons": 2,
+        "labels": [
+          "保存这条推文里的动图为 GIF",
+          "保存这条推文里的动图为 GIF"
+        ],
+        "placement": [
+          {
+            "parentTag": "videoPlayer",
+            "duplicateSiblings": 1,
+            "inQuote": false,
+            "inMain": true
+          },
+          {
+            "parentTag": "videoPlayer",
+            "duplicateSiblings": 1,
+            "inQuote": true,
+            "inMain": false
+          }
+        ]
+      },
+      "scrolledHosts": 2,
+      "videoReady": [
+        {
+          "id": "video-main",
+          "readyState": 4
+        },
+        {
+          "id": "quote-video",
+          "readyState": 4
+        }
+      ],
+      "screenshot": "tests/evidence/01-x-content-buttons.png"
+    },
+    "mainFlow": {
+      "convUrl": {
+        "target": "https://video.twimg.com/tweet_video/original_3s.mp4",
+        "href": "chrome-extension://ofaanijdghmeimcfnplmddnfoeknalci/converter.html?url=https%3A%2F%2Fvideo.twimg.com%2Ftweet_video%2Foriginal_3s.mp4"
+      },
+      "immediateButton": {
+        "disabled": true,
+        "state": "opened",
+        "ariaBusy": "true",
+        "ariaLabel": "已打开转换窗口",
+        "text": "↓已打开"
+      },
+      "progressSnapshot": {
+        "state": "decoding",
+        "title": "正在解码转 GIF…",
+        "detail": "正在解析 MP4 视频轨道并忽略音轨…",
+        "percent": "28%",
+        "steps": {
+          "download": "done",
+          "transcode": "active",
+          "done": "pending"
+        }
+      },
+      "ui": {
+        "bodyState": "done",
+        "statusTitle": "完成！已自动下载 GIF。",
+        "statusDetail": "x-gif-20261219-183727.gif（622.0 KB）已触发下载；没看到文件可点「再存一份」。",
+        "errorHidden": true,
+        "warningHidden": true,
+        "steps": {
+          "download": "done",
+          "transcode": "done",
+          "done": "done"
+        },
+        "percent": "100%",
+        "previewHidden": false,
+        "previewSrc": "blob:chrome-extension://ofaanijdghmeimcfnplmddnfoeknalci/f3f386a5-f3ce-4bfc-9a8f-915e191e8046",
+        "previewNaturalWidth": 480,
+        "previewNaturalHeight": 270,
+        "previewComplete": true,
+        "placeholderHidden": true,
+        "previewTag": "真实 GIF · 无限循环",
+        "stats": {
+          "size": "480 × 270",
+          "frames": "45 帧",
+          "duration": "3.00 秒",
+          "fps": "15 fps",
+          "bytes": "622.0 KB",
+          "loop": "无限循环"
+        },
+        "btnAgainDisabled": false,
+        "btnMp4Disabled": false,
+        "actionNote": "已自动下载：x-gif-20261219-183727.gif",
+        "sourceUrl": "https://video.twimg.com/tweet_video/original_3s.mp4",
+        "title": "GIF 已保存 · x-gif-20261219-183727.gif"
+      },
+      "autoDownload": {
+        "name": "x-gif-20261219-183727.gif",
+        "bytes": 636966
+      },
+      "gif": {
+        "signature": "GIF89a",
+        "width": 480,
+        "height": 270,
+        "frameCount": 45,
+        "gctColorCount": 256,
+        "loop": 0,
+        "netscape": true,
+        "totalDurationSec": 3,
+        "firstDelaysCs": [
+          7,
+          6,
+          7,
+          7,
+          6,
+          7,
+          7,
+          6
+        ],
+        "localColorTables": 0
+      },
+      "againDownload": {
+        "name": "x-gif-20261219-183737.gif",
+        "bytes": 636966
+      },
+      "originalMp4Download": {
+        "name": "x-video-20261219-183737.mp4",
+        "bytes": 340447
+      },
+      "screenshots": [
+        "tests/evidence/02-converter-progress.png",
+        "tests/evidence/03-converter-done.png"
+      ]
+    },
+    "blobCapture": {
+      "beforeClick": {
+        "blobState": "ready",
+        "src": "blob:https://x.com/5883821f-d8f4-4184-be34-24a727b7b2c3",
+        "preloadAttr": "none",
+        "readyState": 4,
+        "duration": 3,
+        "videoWidth": 640,
+        "videoHeight": 360,
+        "paused": true,
+        "muted": false,
+        "loop": false,
+        "currentTime": 0.4,
+        "hosts": 1,
+        "twimgResources": []
+      },
+      "immediateButton": {
+        "disabled": true,
+        "state": "capturing",
+        "ariaBusy": "true",
+        "ariaLabel": "正在录制视频画面并转为 GIF",
+        "text": "↓准备录制…"
+      },
+      "progress": {
+        "label": "录制中 0%",
+        "disabled": true,
+        "state": "capturing",
+        "toastShow": true,
+        "toastKind": "info",
+        "toastText": "正在录制视频画面转 GIF，请保持 X 标签页在前台（约 3 秒）…"
+      },
+      "done": {
+        "buttonState": "idle",
+        "disabled": false,
+        "ariaBusy": null,
+        "ariaLabel": "保存这条推文里的动图为 GIF",
+        "label": "存 GIF",
+        "toastKind": "info",
+        "toastText": "已保存 GIF：480×270，45 帧，631.8 KB，3.00 秒。已自动下载 x-gif-20261219-183744.gif（流媒体/blob 视频没有原 MP4 可下载）。",
+        "role": "status",
+        "ariaLive": "polite"
+      },
+      "restored": {
+        "paused": true,
+        "muted": false,
+        "loop": false,
+        "currentTime": 0.4,
+        "readyState": 4
+      },
+      "download": {
+        "name": "x-gif-20261219-183744.gif",
+        "bytes": 647005,
+        "savedTo": "tests/evidence/capture-output.gif"
+      },
+      "gif": {
+        "signature": "GIF89a",
+        "width": 480,
+        "height": 270,
+        "frameCount": 45,
+        "gctColorCount": 256,
+        "loop": 0,
+        "netscape": true,
+        "totalDurationSec": 3,
+        "firstDelaysCs": [
+          7,
+          6,
+          7,
+          7,
+          6,
+          7,
+          7,
+          6
+        ],
+        "localColorTables": 0
+      },
+      "pillow": {
+        "file": "capture-output.gif",
+        "format": "GIF",
+        "width": 480,
+        "height": 270,
+        "n_frames": 45,
+        "is_animated": true,
+        "loop": 0,
+        "distinct_frames": 42,
+        "total_duration_ms": 3000,
+        "first_frame_duration_ms": 70,
+        "frame_durations_ms_unique": [
+          60,
+          70
+        ],
+        "ok": true,
+        "errors": []
+      },
+      "noNewPages": true,
+      "noNewTwimgRequests": true,
+      "screenshots": [
+        "tests/evidence/09-x-capture-progress.png",
+        "tests/evidence/10-x-capture-done.png"
+      ]
+    },
+    "network": {
+      "totalRequestsIntercepted": 11,
+      "requestHosts": [
+        "twitter.com",
+        "video.twimg.com",
+        "x.com"
+      ],
+      "twimgRequests": {
+        "original_3s.mp4:media": 2,
+        "quote_3s.mp4:media": 1,
+        "original_3s.mp4:fetch": 1,
+        "multi_a.mp4:media": 2,
+        "multi_b.mp4:media": 1,
+        "multi_c.mp4:media": 1,
+        "blob_source.mp4:fetch": 1,
+        "corrupt.mp4:fetch": 1,
+        "long_16s.mp4:fetch": 1
+      },
+      "unexpectedRequests": 0,
+      "fixtureErrors": 0
+    }
+  },
+  "downloads": [
+    {
+      "kind": "gif-auto",
+      "name": "x-gif-20261219-183727.gif",
+      "bytes": 636966,
+      "frames": 45,
+      "savedTo": "tests/evidence/sample-output.gif"
+    },
+    {
+      "kind": "gif-again",
+      "name": "x-gif-20261219-183737.gif",
+      "bytes": 636966,
+      "equalsFirst": true
+    },
+    {
+      "kind": "mp4-original",
+      "name": "x-video-20261219-183737.mp4",
+      "bytes": 340447,
+      "equalsFixture": true
+    },
+    {
+      "kind": "gif-capture-blob",
+      "name": "x-gif-20261219-183744.gif",
+      "bytes": 647005,
+      "frames": 45,
+      "savedTo": "tests/evidence/capture-output.gif"
+    },
+    {
+      "kind": "mp4-fallback-after-transcode-error",
+      "name": "x-video-20261219-183748.mp4",
+      "bytes": 79,
+      "equalsDownloadedSource": true
+    },
+    {
+      "kind": "gif-15s-cap",
+      "name": "x-gif-20261219-183755.gif",
+      "bytes": 4130091,
+      "frames": 225,
+      "durationSec": 15,
+      "warningShown": true
+    }
+  ],
+  "pillow": {
+    "file": "sample-output.gif",
+    "format": "GIF",
+    "width": 480,
+    "height": 270,
+    "n_frames": 45,
+    "is_animated": true,
+    "loop": 0,
+    "distinct_frames": 45,
+    "total_duration_ms": 3000,
+    "first_frame_duration_ms": 70,
+    "frame_durations_ms_unique": [
+      60,
+      70
+    ],
+    "ok": true,
+    "errors": []
+  },
+  "pillowCapture": {
+    "file": "capture-output.gif",
+    "format": "GIF",
+    "width": 480,
+    "height": 270,
+    "n_frames": 45,
+    "is_animated": true,
+    "loop": 0,
+    "distinct_frames": 42,
+    "total_duration_ms": 3000,
+    "first_frame_duration_ms": 70,
+    "frame_durations_ms_unique": [
+      60,
+      70
+    ],
+    "ok": true,
+    "errors": []
+  },
+  "unexpectedRequests": [],
+  "fixtures": {
+    "original-3s.mp4": {
+      "bytes": 340447,
+      "source": "ffmpeg testsrc2 640x360 30fps 3s H.264 (synthetic, original)"
+    },
+    "long-16s.mp4": {
+      "bytes": 181146,
+      "source": "ffmpeg testsrc2 320x180 10fps 16s H.264 (synthetic, original)"
+    },
+    "corrupt.mp4": {
+      "bytes": 79,
+      "source": "79 bytes of plain text used only for the transcode-failure fallback test"
+    }
+  }
+}

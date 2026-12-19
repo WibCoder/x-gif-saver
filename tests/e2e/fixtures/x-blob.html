@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>blob 视频截帧 / X（本地测试夹具）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #000; color: #e7e9ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { width: min(604px, 100%); margin: 0 auto; padding: 16px; border-left: 1px solid #2f3336; border-right: 1px solid #2f3336; min-height: 100vh; }
+    h1 { margin: 0 0 10px; font-size: 14px; color: #71767b; font-weight: 700; line-height: 1.55; }
+    .shell { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid #2f3336; overflow: hidden; background: #000; }
+    [data-testid="videoComponent"], video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
+  </style>
+</head>
+<body>
+  <main>
+    <article data-testid="tweet" role="article" id="blob-tweet">
+      <h1>真实 X 风格夹具：preload="none"、video.src 是 blob: URL、资源时间线已清空、视频暂停在 0.4 秒且静音关闭。</h1>
+      <div data-testid="tweetPhoto">
+        <div class="shell" data-testid="videoPlayer">
+          <div data-testid="videoComponent">
+            <video id="blob-video" playsinline preload="none"></video>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    (async function () {
+      try {
+        var response = await fetch('https://video.twimg.com/tweet_video/blob_source.mp4', { mode: 'cors', cache: 'no-store' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        var blob = await response.blob();
+        // Real X pages currently expose no Resource Timing entries for their MSE/blob stream.
+        performance.clearResourceTimings();
+        var video = document.getElementById('blob-video');
+        var objectUrl = URL.createObjectURL(blob);
+        video.muted = true;
+        video.src = objectUrl;
+        var started = video.play();
+        if (started && started.catch) started.catch(function () {});
+        var deadline = Date.now() + 8000;
+        while (!(video.readyState >= 2 && Number.isFinite(video.duration) && video.duration > 0 && video.videoWidth > 0)) {
+          if (video.error) throw new Error('video error ' + video.error.code);
+          if (Date.now() > deadline) throw new Error('video load timeout');
+          await new Promise(function (resolve) { setTimeout(resolve, 40); });
+        }
+        video.pause();
+        video.muted = false;
+        video.loop = false;
+        video.currentTime = 0.4;
+        await new Promise(function (resolve) {
+          if (Math.abs(video.currentTime - 0.4) < 0.02 && !video.seeking) return resolve();
+          var timer = setTimeout(resolve, 1500);
+          video.addEventListener('seeked', function () { clearTimeout(timer); resolve(); }, { once: true });
+        });
+        await new Promise(function (resolve) { requestAnimationFrame(function () { resolve(); }); });
+        document.documentElement.dataset.blobDuration = String(video.duration);
+        document.documentElement.dataset.blobVideoWidth = String(video.videoWidth);
+        document.documentElement.dataset.blobVideoHeight = String(video.videoHeight);
+        document.documentElement.dataset.blobState = 'ready';
+      } catch (error) {
+        document.documentElement.dataset.blobState = 'error:' + error.message;
+      }
+    })();
+  </script>
+</body>
+</html>

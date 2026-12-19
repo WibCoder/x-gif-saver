@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>正在转换 · X 动图保存器</title>
+  <link rel="stylesheet" href="converter.css">
+  <script src="converter.js" defer></script>
+</head>
+<body data-state="booting">
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon48.png" width="36" height="36" alt="">
+        <div class="brand-text">
+          <span class="brand-name">X 动图保存器</span>
+          <span class="brand-sub">MP4 → 真正的动画 GIF</span>
+        </div>
+      </div>
+      <span class="local-badge"><span class="local-dot" aria-hidden="true"></span>本地转换 · 不上传</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <h1>把这条视频变成真正的 GIF</h1>
+        <p>全程在你的浏览器里完成：下载源视频 → 解码转 GIF → 自动下载。</p>
+      </section>
+
+      <section class="card progress-card" aria-labelledby="progress-heading">
+        <h2 id="progress-heading" class="sr-only">转换进度</h2>
+        <ol class="steps" aria-label="转换步骤">
+          <li class="step" id="step-download" data-step="download" data-status="pending">
+            <span class="step-dot" aria-hidden="true"><span class="step-num">1</span><span class="step-check">✓</span></span>
+            <span class="step-label">下载源视频</span>
+          </li>
+          <li class="step" id="step-transcode" data-step="transcode" data-status="pending">
+            <span class="step-dot" aria-hidden="true"><span class="step-num">2</span><span class="step-check">✓</span></span>
+            <span class="step-label">解码转 GIF</span>
+          </li>
+          <li class="step" id="step-done" data-step="done" data-status="pending">
+            <span class="step-dot" aria-hidden="true"><span class="step-num">3</span><span class="step-check">✓</span></span>
+            <span class="step-label">完成</span>
+          </li>
+        </ol>
+
+        <div class="status-row">
+          <span class="spinner" aria-hidden="true"></span>
+          <div class="status-copy">
+            <p class="status-title" id="status-title" role="status" aria-live="polite">正在准备…</p>
+            <p class="status-detail" id="status-detail">正在检查视频地址。</p>
+          </div>
+          <span class="percent" id="progress-percent" aria-hidden="true">0%</span>
+        </div>
+        <div class="progress-track" id="progressbar" role="progressbar" aria-label="转换进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </section>
+
+      <div class="notice notice-error" id="error-box" role="alert" hidden>
+        <span class="notice-icon" aria-hidden="true">!</span>
+        <div class="notice-copy">
+          <strong id="error-title">出错了</strong>
+          <p id="error-detail"></p>
+        </div>
+      </div>
+
+      <div class="notice notice-warning" id="warning-box" role="status" hidden>
+        <span class="notice-icon" aria-hidden="true">✂</span>
+        <div class="notice-copy">
+          <strong>已截取前 15 秒</strong>
+          <p id="warning-detail"></p>
+        </div>
+      </div>
+
+      <section class="card preview-card" aria-labelledby="preview-heading">
+        <div class="card-head">
+          <h2 id="preview-heading">GIF 预览</h2>
+          <span class="preview-tag" id="preview-tag">等待转换</span>
+        </div>
+        <div class="preview-stage" id="preview-stage">
+          <div class="preview-placeholder" id="preview-placeholder">
+            <span class="placeholder-art" aria-hidden="true">GIF</span>
+            <p>转换完成后，这里会显示可播放的 GIF 预览</p>
+          </div>
+          <img id="preview" class="preview-img" alt="转换完成的动画 GIF 预览" hidden>
+        </div>
+        <dl class="stats" aria-label="GIF 参数">
+          <div class="stat"><dt>尺寸</dt><dd id="stat-size">—</dd></div>
+          <div class="stat"><dt>帧数</dt><dd id="stat-frames">—</dd></div>
+          <div class="stat"><dt>时长</dt><dd id="stat-duration">—</dd></div>
+          <div class="stat"><dt>帧率</dt><dd id="stat-fps">—</dd></div>
+          <div class="stat"><dt>体积</dt><dd id="stat-bytes">—</dd></div>
+          <div class="stat"><dt>循环</dt><dd id="stat-loop">—</dd></div>
+        </dl>
+      </section>
+
+      <section class="card source-card" aria-labelledby="source-heading">
+        <div class="card-head">
+          <h2 id="source-heading">源视频</h2>
+          <span class="source-kind">MP4 · 忽略音轨</span>
+        </div>
+        <p class="source-url" id="source-url" dir="ltr">—</p>
+        <p class="source-meta" id="source-meta">仅允许 https://video.twimg.com/ 的 MP4 地址</p>
+      </section>
+
+      <section class="actions" aria-label="下载操作">
+        <button type="button" class="btn btn-primary" id="btn-again" disabled>
+          <span class="btn-icon" aria-hidden="true">↓</span>再存一份
+        </button>
+        <button type="button" class="btn btn-secondary" id="btn-mp4" disabled>
+          <span class="btn-icon" aria-hidden="true">↓</span>下载原 MP4
+        </button>
+      </section>
+      <p class="action-note" id="action-note" role="status" aria-live="polite">GIF 完成后会自动下载一次；如果没看到文件，请点「再存一份」。</p>
+    </main>
+
+    <footer class="footer">
+      <p>纯本地处理：视频不会离开你的电脑，也不会上传到任何服务器。请尊重创作者版权与 X 条款，勿批量搬运或公开再分发。</p>
+    </footer>
+  </div>
+</body>
+</html>

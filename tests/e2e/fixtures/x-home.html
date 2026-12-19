@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>主页 / X（本地测试夹具）</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --panel: #16181c;
+      --line: #2f3336;
+      --text: #e7e9ea;
+      --muted: #71767b;
+      --accent: #1d9bf0;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: #05070a; }
+    body { color: var(--text); font-family: var(--font); -webkit-font-smoothing: antialiased; }
+    .page { width: min(604px, 100%); margin: 0 auto; min-height: 100vh; background: var(--bg); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
+    .topbar { position: sticky; top: 0; z-index: 10; background: rgba(0, 0, 0, 0.86); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .topbar-row { height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 16px; }
+    .topbar-title { font-size: 19px; font-weight: 800; letter-spacing: 0.01em; }
+    .fixture-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid #2f4a3a; background: #0d2418; color: #7ee2a8; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+    .fixture-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(47, 51, 54, 0.55); }
+    .tab { height: 42px; display: flex; align-items: center; justify-content: center; font-size: 13.5px; color: var(--muted); position: relative; font-weight: 600; }
+    .tab.active { color: var(--text); font-weight: 800; }
+    .tab.active::after { content: ""; position: absolute; bottom: 0; width: 56px; height: 4px; border-radius: 999px; background: #f4212e; left: 50%; transform: translateX(-50%); }
+
+    .tweet { display: flex; gap: 11px; padding: 14px 16px 8px; border-bottom: 1px solid var(--line); }
+    .avatar { flex: none; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; font-weight: 850; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.16); }
+    .avatar-a { background: linear-gradient(135deg, #ff7a4d, #d81f4a); }
+    .avatar-b { background: linear-gradient(135deg, #0ea5e9, #2563eb); }
+    .avatar.small { width: 20px; height: 20px; font-size: 10px; }
+    .tweet-body { flex: 1; min-width: 0; }
+    .tweet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 22px; }
+    .tweet-head > div { display: flex; align-items: baseline; gap: 4px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .name { color: #f7f9f9; font-weight: 800; font-size: 14.5px; }
+    .verified { display: inline-flex; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; align-items: center; justify-content: center; font-size: 9px; font-weight: 900; transform: translateY(1px); }
+    .handle { color: var(--muted); font-size: 13px; }
+    .more { color: var(--muted); font-size: 17px; letter-spacing: 1px; line-height: 1; }
+    .tweet-text { margin: 3px 0 10px; font-size: 14.5px; line-height: 1.55; color: var(--text); overflow-wrap: anywhere; }
+
+    .media-frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #000; }
+    .video-shell { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; overflow: hidden; }
+    .video-component { width: 100%; height: 100%; }
+    .video-shell video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
+    .fixture-native-badge { position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 2px 7px; border-radius: 4px; background: rgba(0, 0, 0, 0.72); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; pointer-events: none; }
+    .fixture-controls { position: absolute; left: 46px; bottom: 8px; z-index: 2; display: inline-flex; gap: 10px; align-items: center; color: #fff; font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.8); pointer-events: none; opacity: 0.94; }
+    .fixture-controls span:first-child { width: 24px; height: 24px; border-radius: 50%; background: rgba(0,0,0,0.6); display: inline-flex; align-items: center; justify-content: center; font-size: 10px; padding-left: 1px; }
+
+    .quote-card { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: #08090a; }
+    .quote-head { display: flex; align-items: center; gap: 7px; padding: 9px 11px 0; }
+    .small-name { font-size: 13px; }
+    .quote-head .handle { font-size: 12px; }
+    .quote-text { margin: 4px 11px 8px; font-size: 13px; line-height: 1.45; color: #d6d9dc; }
+    .quote-card .media-frame { border-radius: 0; border-left: 0; border-right: 0; border-bottom: 0; border-top: 1px solid var(--line); }
+    .quote-card .video-shell { aspect-ratio: 16 / 9; }
+
+    .actions-bar { display: flex; align-items: center; justify-content: space-between; max-width: 430px; margin: 7px -6px 0; color: var(--muted); font-size: 12px; }
+    .action { display: inline-flex; align-items: center; gap: 5px; padding: 5px 6px; border-radius: 999px; }
+    .action svg { width: 17px; height: 17px; display: block; }
+    .fixture-foot { padding: 11px 16px 16px; color: #6b7280; font-size: 11px; line-height: 1.6; border-top: 1px solid var(--line); }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-row">
+        <span class="topbar-title">首页</span>
+        <span class="fixture-chip">本地测试夹具 · 原创合成视频</span>
+      </div>
+      <div class="tabs" aria-hidden="true">
+        <div class="tab active">为你推荐</div>
+        <div class="tab">正在关注</div>
+      </div>
+    </header>
+
+    <main id="timeline">
+      <article class="tweet" data-testid="tweet" role="article" id="tweet-main">
+        <div class="avatar avatar-a" aria-hidden="true">猫</div>
+        <div class="tweet-body">
+          <div class="tweet-head">
+            <div><span class="name">动图测试员</span><span class="verified" aria-hidden="true">✓</span><span class="handle">@gif_fixture · 2分钟</span></div>
+            <span class="more" aria-hidden="true">···</span>
+          </div>
+          <p class="tweet-text">这是一段原创合成测试视频：点右上角的「存 GIF」，应该会在浏览器本地转成真正的动画 GIF，并自动下载。🧪</p>
+          <div class="media-frame" data-testid="tweetPhoto">
+            <div class="video-shell" data-testid="videoPlayer">
+              <div class="video-component" data-testid="videoComponent">
+                <video id="video-main" src="https://video.twimg.com/tweet_video/original_3s.mp4" muted loop playsinline preload="auto" autoplay></video>
+              </div>
+              <span class="fixture-native-badge" aria-hidden="true">GIF</span>
+              <div class="fixture-controls" aria-hidden="true"><span>▶</span><span>🔇</span></div>
+            </div>
+          </div>
+          <div class="actions-bar" aria-hidden="true">
+            <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4z"/></svg>12</span>
+            <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7v4M6 17v-4"/></svg>34</span>
+            <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.5 12 20 12 20z"/></svg>128</span>
+            <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg></span>
+            <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v5h14v-5"/></svg></span>
+          </div>
+        </div>
+      </article>
+
+      <div id="dynamic-slot"></div>
+    </main>
+
+    <footer class="fixture-foot">本地 E2E 测试夹具：模拟 X 推文 DOM，用于验证浏览器扩展的按钮注入与本地 MP4→GIF 转换；页面中的文字、头像与视频均为原创/合成，不代表真实 X 页面。</footer>
+  </div>
+
+  <template id="quote-template">
+    <article class="tweet" data-testid="tweet" role="article" id="tweet-quote">
+      <div class="avatar avatar-b" aria-hidden="true">引</div>
+      <div class="tweet-body">
+        <div class="tweet-head">
+          <div><span class="name">引用测试员</span><span class="handle">@quote_fixture · 刚刚</span></div>
+          <span class="more" aria-hidden="true">···</span>
+        </div>
+        <p class="tweet-text">引用推文也要能单独保存：这张引用卡片是加载后才插入的，视频右上角也应该出现自己的「存 GIF」按钮。</p>
+        <div class="quote-card" data-testid="quoteTweet" role="article">
+          <div class="quote-head">
+            <div class="avatar avatar-a small" aria-hidden="true">猫</div>
+            <div><span class="name small-name">动图测试员</span><span class="handle"> @gif_fixture · 2分钟</span></div>
+          </div>
+          <p class="quote-text">被引用的原创测试视频（ext_tw_video 路径）</p>
+          <div class="media-frame" data-testid="tweetPhoto">
+            <div class="video-shell" data-testid="videoPlayer">
+              <div class="video-component" data-testid="videoComponent">
+                <video class="quote-video" src="https://video.twimg.com/ext_tw_video/quote/123/pu/vid/480x270/quote_3s.mp4?tag=12" muted loop playsinline preload="auto"></video>
+              </div>
+              <span class="fixture-native-badge" aria-hidden="true">GIF</span>
+              <div class="fixture-controls" aria-hidden="true"><span>▶</span><span>🔇</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="actions-bar" aria-hidden="true">
+          <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 4h16v12H9l-5 4V4z"/></svg>3</span>
+          <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h11l-3-3M17 17H6l3 3M18 7v4M6 17v-4"/></svg>5</span>
+          <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-9.5A4 4 0 0 1 12 7a4 4 0 0 1 7 3.5C19 15.5 12 20 12 20z"/></svg>21</span>
+          <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 4h12v16l-6-4-6 4V4z"/></svg></span>
+          <span class="action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 15v5h14v-5"/></svg></span>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script>
+    function playAllVideos() {
+      document.querySelectorAll('video').forEach(function (video) {
+        video.muted = true;
+        var playing = video.play();
+        if (playing && playing.catch) playing.catch(function () {});
+      });
+    }
+
+    // Simulate X's SPA timeline inserting a quoted tweet after initial load.
+    window.setTimeout(function () {
+      var slot = document.getElementById('dynamic-slot');
+      var template = document.getElementById('quote-template');
+      slot.innerHTML = template.innerHTML;
+      document.documentElement.dataset.quoteInjected = '1';
+      playAllVideos();
+    }, 1200);
+
+    playAllVideos();
+  </script>
+</body>
+</html>

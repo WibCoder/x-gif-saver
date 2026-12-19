@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>多段媒体 / X（本地测试夹具）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #000; color: #e7e9ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { width: min(604px, 100%); margin: 0 auto; border-left: 1px solid #2f3336; border-right: 1px solid #2f3336; min-height: 100vh; }
+    article { padding: 16px; border-bottom: 1px solid #2f3336; }
+    h1 { margin: 0 0 10px; font-size: 14px; font-weight: 700; color: #71767b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+    .tile, .single { position: relative; overflow: hidden; background: #000; border: 1px solid #2f3336; }
+    .tile { aspect-ratio: 1 / 1; }
+    .single { aspect-ratio: 16 / 9; border-radius: 16px; }
+    [data-testid="videoComponent"], video { width: 100%; height: 100%; display: block; object-fit: cover; background: #000; }
+  </style>
+</head>
+<body>
+  <main>
+    <article data-testid="tweet" role="article" id="multi-tweet">
+      <h1>测试 A：同一条推文里的两段媒体，各有一个「存 GIF」按钮</h1>
+      <div class="grid" data-testid="tweetPhoto">
+        <div class="tile" data-testid="videoPlayer">
+          <div data-testid="videoComponent">
+            <video id="video-a" src="https://video.twimg.com/tweet_video/multi_a.mp4" muted loop playsinline autoplay preload="auto"></video>
+          </div>
+        </div>
+        <div class="tile" data-testid="videoPlayer">
+          <div data-testid="videoComponent">
+            <video id="video-b" src="https://video.twimg.com/tweet_video/multi_b.mp4" muted loop playsinline autoplay preload="auto"></video>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article data-testid="tweet" role="article" id="source-tweet">
+      <h1>测试 B：视频地址写在 &lt;source&gt; 子元素里（ext_tw_video 路径）</h1>
+      <div data-testid="tweetPhoto">
+        <div class="single" data-testid="videoPlayer">
+          <div data-testid="videoComponent">
+            <video id="video-c" muted loop playsinline autoplay preload="auto">
+              <source src="https://video.twimg.com/ext_tw_video/source_tag/456/pu/vid/480x270/multi_c.mp4?tag=9" type="video/mp4">
+            </video>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+  <script>
+    document.querySelectorAll('video').forEach(function (video) {
+      video.muted = true;
+      var p = video.play();
+      if (p && p.catch) p.catch(function () {});
+    });
+  </script>
+</body>
+</html>

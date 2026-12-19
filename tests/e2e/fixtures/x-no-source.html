@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>找不到视频源 / X（本地测试夹具）</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #000; color: #e7e9ea; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif; }
+    main { width: min(604px, 100%); margin: 0 auto; padding: 16px; border-left: 1px solid #2f3336; border-right: 1px solid #2f3336; min-height: 100vh; }
+    h1 { margin: 0 0 10px; font-size: 14px; color: #71767b; font-weight: 700; }
+    .shell { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 16px; border: 1px solid #2f3336; overflow: hidden; background: linear-gradient(135deg, #1f2937, #111827); display: flex; align-items: center; justify-content: center; }
+    .note { color: #9ca3af; font-size: 13px; text-align: center; padding: 0 24px; line-height: 1.6; }
+    [data-testid="videoComponent"] { width: 100%; height: 100%; }
+    video { width: 100%; height: 100%; display: block; background: transparent; opacity: 0.01; }
+  </style>
+</head>
+<body>
+  <main>
+    <article data-testid="tweet" role="article" id="no-source-tweet">
+      <h1>测试 D：找不到 video.twimg.com 的 MP4 源时，点击应出现中文 toast 提示</h1>
+      <div data-testid="tweetPhoto">
+        <div class="shell" data-testid="videoPlayer">
+          <div class="note">这个测试视频只有无效的 blob: 地址，没有可用的 video.twimg.com MP4 源。</div>
+          <div data-testid="videoComponent" style="position:absolute;inset:0;">
+            <video id="empty-video" src="blob:https://x.com/this-blob-does-not-exist" muted loop playsinline></video>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

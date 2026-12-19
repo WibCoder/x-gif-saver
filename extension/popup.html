@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>X 动图保存器</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="popup">
+    <header class="pop-head">
+      <img class="pop-icon" src="icons/icon48.png" width="44" height="44" alt="">
+      <div class="pop-title">
+        <div class="title-line">
+          <h1>X 动图保存器</h1>
+          <span class="version" id="version">v1.0.1</span>
+        </div>
+        <p class="tagline">X 上的 GIF 其实是短视频 MP4。点一下，在浏览器本地把它变回真正的动画 GIF。</p>
+      </div>
+    </header>
+
+    <section class="panel how" aria-labelledby="how-title">
+      <div class="panel-head">
+        <h2 id="how-title">三步保存</h2>
+        <span class="panel-kicker">无需设置</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <span class="num" aria-hidden="true">1</span>
+          <div>
+            <strong>打开 x.com</strong>
+            <p>在时间线、推文详情或个人页，找到带 GIF / 视频的推文。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">2</span>
+          <div>
+            <strong>点视频右上角的「存 GIF」</strong>
+            <p>直链 MP4 会打开转换窗口；blob / 流媒体视频则在页面内实时录制画面（约视频时长，最长 15 秒），请保持标签页在前台。</p>
+          </div>
+        </li>
+        <li>
+          <span class="num" aria-hidden="true">3</span>
+          <div>
+            <strong>等它自动下载 GIF</strong>
+            <p>完成后自动下载，转换窗口里还可预览、再存一份或下载原 MP4（截帧路径没有原 MP4）。</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="panel specs" aria-labelledby="specs-title">
+      <div class="panel-head">
+        <h2 id="specs-title">默认输出</h2>
+        <span class="panel-kicker">点一下就用</span>
+      </div>
+      <ul class="chips" aria-label="GIF 默认参数">
+        <li><b>480</b>px 宽</li>
+        <li><b>15</b> fps</li>
+        <li>最长 <b>15</b> 秒</li>
+        <li><b>256</b> 色 · 无限循环</li>
+      </ul>
+      <p class="spec-note">保持原比例、偶数尺寸；超过 15 秒只截取前 15 秒。直链 MP4 可在转换窗口下载原文件；blob / 流媒体视频在页面内实时截帧转 GIF，拿不到原 MP4。</p>
+    </section>
+
+    <footer class="pop-foot">
+      <span class="shield" aria-hidden="true">✓</span>
+      <p>纯本地处理：不上传视频、不读取 X 登录凭据、不调用第三方解析服务。仅支持桌面版 Chrome / Edge。请尊重创作者版权与 X 条款，勿批量搬运或公开再分发。</p>
+    </footer>
+  </main>
+</body>
+</html>

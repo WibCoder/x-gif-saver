@@ -1,0 +1,24 @@
+{
+  "name": "x-gif-saver",
+  "version": "1.0.1",
+  "private": true,
+  "description": "X 动图保存器：在浏览器本地把 X 推文视频保存为动画 GIF 的 Chrome/Edge 扩展",
+  "type": "module",
+  "scripts": {
+    "icons": "python scripts/generate-icons.py",
+    "build": "node scripts/build.mjs",
+    "pretest": "node scripts/build.mjs",
+    "test": "node --test tests/unit/*.test.mjs",
+    "pretest:e2e": "node scripts/build.mjs",
+    "test:e2e": "node tests/e2e/run-e2e.mjs",
+    "verify": "npm test && npm run test:e2e"
+  },
+  "dependencies": {
+    "gifenc": "^1.0.3",
+    "mp4box": "^2.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.66.0"
+  }
+}
