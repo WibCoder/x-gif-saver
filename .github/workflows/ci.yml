@@ -1,0 +1,42 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      E2E_CHROME_PATH: C:\Program Files\Google\Chrome\Application\chrome.exe
+      E2E_PYTHON: python
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Run real-browser E2E tests
+        shell: pwsh
+        run: |
+          if (-not (Test-Path $env:E2E_CHROME_PATH)) {
+            Write-Host "System Chrome not found at $env:E2E_CHROME_PATH; removing E2E_CHROME_PATH override and using Playwright Chromium."
+            Remove-Item Env:E2E_CHROME_PATH
+            node node_modules/playwright-core/cli.js install chromium
+            npm run test:e2e
+          } else {
+            npm run test:e2e
+          }
